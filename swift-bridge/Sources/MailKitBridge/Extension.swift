@@ -3,7 +3,7 @@ import Foundation
 import MailKit
 
 private let mailPrincipalLock = NSLock()
-private var mailPrincipal: RustMailExtension?
+private nonisolated(unsafe) var mailPrincipal: RustMailExtension?
 
 private func mailRegisteredPrincipal() -> RustMailExtension? {
     mailPrincipalLock.lock()

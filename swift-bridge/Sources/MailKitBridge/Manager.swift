@@ -34,16 +34,25 @@ private func mailWaitForNSErrorCompletion(
         return MAIL_STATUS_OK
     }
 
+    final class ErrorBox: @unchecked Sendable {
+        let lock = NSLock()
+        var error: NSError?
+    }
     let semaphore = DispatchSemaphore(value: 0)
-    var capturedError: NSError?
+    let box = ErrorBox()
     operation { error in
-        capturedError = error
+        box.lock.lock()
+        box.error = error
+        box.lock.unlock()
         semaphore.signal()
     }
     if semaphore.wait(timeout: mailDispatchTime(timeoutMilliseconds: timeoutMilliseconds)) == .timedOut {
         mailSetError(errorOut, "MailKit operation timed out")
         return MAIL_STATUS_TIMED_OUT
     }
+    box.lock.lock()
+    let capturedError = box.error
+    box.lock.unlock()
     if let capturedError {
         mailSetErrorJSON(errorOut, mailNSErrorPayload(capturedError))
         return MAIL_STATUS_OPERATION_FAILED

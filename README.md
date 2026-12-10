@@ -6,7 +6,7 @@ Safe Rust bindings for Apple’s [MailKit](https://developer.apple.com/documenta
 
 ```toml
 [dependencies]
-mailkit-rs = "0.4"
+mailkit-rs = "0.5"
 ```
 
 The library is imported as `mailkit`.

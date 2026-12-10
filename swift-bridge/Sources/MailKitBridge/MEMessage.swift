@@ -45,17 +45,13 @@ extension MailMessageSnapshot: MailPayloadSnapshot {
     }
 }
 
-private let mailISO8601Formatter: ISO8601DateFormatter = {
-    let formatter = ISO8601DateFormatter()
-    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter
-}()
-
 private func mailDateString(_ date: Date?) -> String? {
     guard let date else {
         return nil
     }
-    return mailISO8601Formatter.string(from: date)
+    let formatter = ISO8601DateFormatter()
+    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    return formatter.string(from: date)
 }
 
 private func mailRefinedDate(_ message: MEMessage, key: String) -> Date? {
